@@ -1,0 +1,9 @@
+# Contoh variabel untuk `wrangler dev` / `opennextjs-cloudflare preview`.
+# Salin menjadi `.dev.vars` (jangan commit).
+NEXT_PUBLIC_SUPABASE_URL=https://xxxxxxxxxxxx.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=eyJhbGciOi...
+NEXT_PUBLIC_SITE_URL=http://localhost:8787
+NEXT_PUBLIC_WHATSAPP_NUMBER=6281200000000
+SUPABASE_SERVICE_ROLE_KEY=eyJhbGciOi...
+BOOKING_SESSION_SECRET=ganti-dengan-string-acak-panjang-minimal-32-karakter
+CRON_SECRET=ganti-dengan-string-acak-lain
