@@ -130,6 +130,26 @@ export async function getPriceMatrixForBus(busId: string): Promise<
   }
 }
 
+/** Harga sewa termurah per unit (lintas tujuan) untuk label "Mulai Dari". */
+export async function getMinimumPricePerBus(): Promise<Record<string, number>> {
+  if (!isSupabaseConfigured()) return {};
+
+  try {
+    const supabase = createAnonClient();
+    const { data } = await supabase.from("bus_destination_prices").select("bus_id, price_per_day");
+    const minimum: Record<string, number> = {};
+    for (const row of (data ?? []) as Array<{ bus_id: string; price_per_day: number }>) {
+      const price = Number(row.price_per_day);
+      if (!(row.bus_id in minimum) || price < minimum[row.bus_id]) {
+        minimum[row.bus_id] = price;
+      }
+    }
+    return minimum;
+  } catch {
+    return {};
+  }
+}
+
 export function primaryImage(bus: Bus): string | null {
   if (!bus.bus_images?.length) return null;
   const primary = bus.bus_images.find((image) => image.is_primary);

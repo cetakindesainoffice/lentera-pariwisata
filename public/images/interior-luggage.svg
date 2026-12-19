@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-label="Ilustrasi bagasi luas bus">
+  <defs>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFDF9"/>
+      <stop offset="0.6" stop-color="#EFE5DA"/>
+      <stop offset="1" stop-color="#D6C5B4"/>
+    </linearGradient>
+    <linearGradient id="bay" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#241814"/>
+      <stop offset="0.5" stop-color="#120B09"/>
+      <stop offset="1" stop-color="#0A0605"/>
+    </linearGradient>
+    <radialGradient id="bayLight" cx="50%" cy="10%" r="70%">
+      <stop offset="0" stop-color="#F2C99F" stop-opacity="0.42"/>
+      <stop offset="0.6" stop-color="#9A6A4C" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#9A6A4C" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="caseCream" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F7EEE4"/>
+      <stop offset="1" stop-color="#C9AE98"/>
+    </linearGradient>
+    <linearGradient id="caseCaramel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#D9A071"/>
+      <stop offset="1" stop-color="#8C5A3D"/>
+    </linearGradient>
+    <linearGradient id="caseDark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4B352B"/>
+      <stop offset="1" stop-color="#1A0E0C"/>
+    </linearGradient>
+    <linearGradient id="door" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFDF9"/>
+      <stop offset="1" stop-color="#E3D5C7"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-40%" width="140%" height="200%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#body)"/>
+  <rect x="0" y="0" width="1600" height="900" fill="url(#bay)"/>
+  <rect x="0" y="0" width="1600" height="64" fill="url(#door)"/>
+  <rect x="0" y="810" width="1600" height="90" fill="#2A1B17"/>
+
+  <!-- lifted luggage bay door -->
+  <path d="M110 12 C110 -6 124 -18 142 -18 H1458 C1476 -18 1490 -6 1490 12 V88 C1490 104 1478 114 1462 114 H138 C122 114 110 104 110 88 Z" fill="url(#door)"/>
+  <rect x="210" y="22" width="1180" height="18" rx="9" fill="#D8C7B6" opacity="0.7"/>
+  <rect x="690" y="58" width="220" height="26" rx="13" fill="#1A0E0C"/>
+  <path d="M250 114 L190 250" stroke="#B8A593" stroke-width="8" stroke-linecap="round"/>
+  <path d="M1350 114 L1410 250" stroke="#B8A593" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- bay opening -->
+  <rect x="118" y="176" width="1364" height="566" rx="44" fill="url(#bay)" stroke="#0D0706" stroke-width="14"/>
+  <rect x="118" y="176" width="1364" height="566" rx="44" fill="url(#bayLight)"/>
+  <path d="M172 682 H1428" stroke="#E6D5C3" stroke-opacity="0.25" stroke-width="5"/>
+  <path d="M142 640 H1458" stroke="#0A0605" stroke-opacity="0.9" stroke-width="24"/>
+
+  <!-- suitcases -->
+  <ellipse cx="800" cy="700" rx="620" ry="34" fill="#000" opacity="0.55" filter="url(#shadow)"/>
+
+  <!-- cream suitcase (large) -->
+  <g>
+    <rect x="220" y="356" width="300" height="330" rx="34" fill="url(#caseCream)"/>
+    <rect x="250" y="388" width="240" height="270" rx="22" fill="none" stroke="#B79C87" stroke-width="4" stroke-opacity="0.55"/>
+    <path d="M320 356 C320 306 420 306 420 356" fill="none" stroke="#3A2A23" stroke-width="14" stroke-linecap="round"/>
+    <path d="M270 448 V620 M470 448 V620" stroke="#8A6E5B" stroke-opacity="0.35" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="262" cy="690" r="16" fill="#1A0E0C"/>
+    <circle cx="478" cy="690" r="16" fill="#1A0E0C"/>
+    <rect x="336" y="492" width="68" height="46" rx="8" fill="#B79C87" opacity="0.5"/>
+  </g>
+
+  <!-- caramel suitcase (middle, slightly shorter) -->
+  <g>
+    <rect x="568" y="420" width="244" height="266" rx="30" fill="url(#caseCaramel)"/>
+    <rect x="594" y="450" width="192" height="208" rx="20" fill="none" stroke="#5B3A27" stroke-width="4" stroke-opacity="0.5"/>
+    <path d="M640 420 C640 380 740 380 740 420" fill="none" stroke="#2E1D16" stroke-width="12" stroke-linecap="round"/>
+    <path d="M636 478 V636 M744 478 V636" stroke="#5B3A27" stroke-opacity="0.35" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="610" cy="690" r="14" fill="#1A0E0C"/>
+    <circle cx="770" cy="690" r="14" fill="#1A0E0C"/>
+  </g>
+
+  <!-- dark suitcase (large) -->
+  <g>
+    <rect x="900" y="336" width="320" height="350" rx="36" fill="url(#caseDark)"/>
+    <rect x="932" y="370" width="256" height="288" rx="22" fill="none" stroke="#8A6A55" stroke-width="4" stroke-opacity="0.55"/>
+    <path d="M1006 336 C1006 282 1114 282 1114 336" fill="none" stroke="#0F0907" stroke-width="14" stroke-linecap="round"/>
+    <path d="M956 432 V628 M1164 432 V628" stroke="#8A6A55" stroke-opacity="0.35" stroke-width="8" stroke-linecap="round"/>
+    <rect x="1004" y="478" width="112" height="34" rx="10" fill="#8A6A55" opacity="0.4"/>
+    <circle cx="944" cy="690" r="16" fill="#0B0605"/>
+    <circle cx="1176" cy="690" r="16" fill="#0B0605"/>
+  </g>
+
+  <!-- duffel bag far right -->
+  <g>
+    <rect x="1280" y="512" width="168" height="172" rx="52" fill="#6E4E3D"/>
+    <path d="M1322 512 C1340 460 1400 460 1410 512" fill="none" stroke="#2E1D16" stroke-width="12" stroke-linecap="round"/>
+    <path d="M1310 560 H1430" stroke="#2E1D16" stroke-opacity="0.4" stroke-width="6" stroke-linecap="round"/>
+    <rect x="1336" y="590" width="56" height="34" rx="8" fill="#2E1D16" opacity="0.45"/>
+  </g>
+
+  <!-- warm highlight -->
+  <ellipse cx="520" cy="230" rx="440" ry="120" fill="#F5CFA6" opacity="0.1" filter="url(#shadow)"/>
+
+  <!-- subtle body edge shadow -->
+  <rect x="0" y="760" width="1600" height="50" fill="#000" opacity="0.25"/>
+  <path d="M0 812 H1600" stroke="#EAD8C7" stroke-opacity="0.2" stroke-width="3"/>
+</svg>

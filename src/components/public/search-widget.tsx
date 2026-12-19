@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Calendar, MapPin, Search, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Input, Label, Select } from "@/components/ui/form";
+import { cn } from "@/lib/utils";
 import type { Destination } from "@/types";
 
 function addDays(date: string, days: number): string {
@@ -18,22 +18,74 @@ function addDays(date: string, days: number): string {
   }).format(base);
 }
 
+const CAPACITY_OPTIONS = [
+  { value: "1", label: "Semua kapasitas" },
+  { value: "15", label: "15 Seat" },
+  { value: "30", label: "30 Seat" },
+  { value: "45", label: "45–50 Seat" },
+] as const;
+
+const QUICK_FILTERS = [
+  { label: "Big Bus", value: "45" },
+  { label: "Medium Bus", value: "30" },
+  { label: "All-In BBM+Kru", value: "1" },
+] as const;
+
+function Field({
+  htmlFor,
+  label,
+  icon,
+  children,
+}: {
+  htmlFor: string;
+  label: string;
+  icon: React.ReactNode;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className="flex items-center gap-3 rounded-xl bg-ink-100 px-4 py-3 transition-shadow focus-within:bg-white focus-within:ring-2 focus-within:ring-brand-700/15">
+      <span className="shrink-0 text-ink-400">{icon}</span>
+      <div className="min-w-0 flex-1">
+        <label htmlFor={htmlFor} className="block text-[11px] font-medium leading-none text-ink-500">
+          {label}
+        </label>
+        {children}
+      </div>
+    </div>
+  );
+}
+
+const controlClass =
+  "mt-1.5 h-5 w-full min-w-0 cursor-pointer appearance-none border-0 bg-transparent p-0 text-sm font-medium text-ink-900 outline-none focus:ring-0";
+
 export function SearchWidget({
   destinations,
   today,
   defaultDestination,
+  defaultStart,
+  defaultEnd,
+  defaultPax,
   compact = false,
 }: {
   destinations: Destination[];
   today: string;
   defaultDestination?: string;
+  defaultStart?: string;
+  defaultEnd?: string;
+  defaultPax?: number;
   compact?: boolean;
 }) {
   const router = useRouter();
   const [destination, setDestination] = useState(defaultDestination ?? destinations[0]?.id ?? "");
-  const [start, setStart] = useState(addDays(today, 7));
-  const [end, setEnd] = useState(addDays(today, 8));
-  const [pax, setPax] = useState("30");
+  const [start, setStart] = useState(defaultStart || addDays(today, 7));
+  const [end, setEnd] = useState(
+    defaultEnd || (defaultStart ? addDays(defaultStart, 1) : addDays(today, 8)),
+  );
+  const [capacity, setCapacity] = useState(
+    defaultPax && CAPACITY_OPTIONS.some((option) => option.value === String(defaultPax))
+      ? String(defaultPax)
+      : "1",
+  );
   const [error, setError] = useState<string | null>(null);
 
   function submit(event: React.FormEvent) {
@@ -53,41 +105,39 @@ export function SearchWidget({
       destination,
       start,
       end,
-      pax: String(Math.max(1, Number(pax) || 1)),
+      pax: String(Math.max(1, Number(capacity) || 1)),
     });
     router.push(`/cari?${params.toString()}`);
   }
 
-  return (
-    <form
-      onSubmit={submit}
-      className={
-        compact
-          ? "grid gap-3 sm:grid-cols-2 lg:grid-cols-5 lg:items-end"
-          : "grid gap-4 rounded-2xl bg-white p-4 shadow-xl ring-1 ring-black/5 sm:grid-cols-2 lg:grid-cols-5 lg:items-end lg:p-5"
-      }
-    >
-      <div className="sm:col-span-2 lg:col-span-1">
-        <Label htmlFor="destination">
-          <MapPin className="mr-1 inline size-3.5" aria-hidden />
-          Kota Tujuan
-        </Label>
-        <Select id="destination" value={destination} onChange={(event) => setDestination(event.target.value)}>
+  const fields = (
+    <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-4">
+      <Field
+        htmlFor="destination"
+        label="Kota Tujuan"
+        icon={<MapPin className="size-4" strokeWidth={1.5} aria-hidden />}
+      >
+        <select
+          id="destination"
+          value={destination}
+          onChange={(event) => setDestination(event.target.value)}
+          className={controlClass}
+        >
           {destinations.length === 0 ? <option value="">Belum ada tujuan</option> : null}
           {destinations.map((item) => (
             <option key={item.id} value={item.id}>
               {item.city_name}
             </option>
           ))}
-        </Select>
-      </div>
+        </select>
+      </Field>
 
-      <div>
-        <Label htmlFor="start">
-          <Calendar className="mr-1 inline size-3.5" aria-hidden />
-          Tanggal Mulai
-        </Label>
-        <Input
+      <Field
+        htmlFor="start"
+        label="Tanggal Berangkat"
+        icon={<Calendar className="size-4" strokeWidth={1.5} aria-hidden />}
+      >
+        <input
           id="start"
           type="date"
           min={today}
@@ -97,46 +147,98 @@ export function SearchWidget({
             setStart(value);
             if (end < value) setEnd(value);
           }}
+          className={controlClass}
         />
-      </div>
+      </Field>
 
-      <div>
-        <Label htmlFor="end">
-          <Calendar className="mr-1 inline size-3.5" aria-hidden />
-          Tanggal Selesai
-        </Label>
-        <Input
+      <Field
+        htmlFor="end"
+        label="Tanggal Selesai"
+        icon={<Calendar className="size-4" strokeWidth={1.5} aria-hidden />}
+      >
+        <input
           id="end"
           type="date"
           min={start}
           value={end}
           onChange={(event) => setEnd(event.target.value)}
+          className={controlClass}
         />
-      </div>
+      </Field>
 
-      <div>
-        <Label htmlFor="pax">
-          <Users className="mr-1 inline size-3.5" aria-hidden />
-          Jumlah Penumpang
-        </Label>
-        <Input
-          id="pax"
-          type="number"
-          min={1}
-          max={200}
-          value={pax}
-          onChange={(event) => setPax(event.target.value)}
-        />
-      </div>
+      <Field
+        htmlFor="capacity"
+        label="Kapasitas Kursi"
+        icon={<Users className="size-4" strokeWidth={1.5} aria-hidden />}
+      >
+        <select
+          id="capacity"
+          value={capacity}
+          onChange={(event) => setCapacity(event.target.value)}
+          className={controlClass}
+        >
+          {CAPACITY_OPTIONS.map((option) => (
+            <option key={option.value} value={option.value}>
+              {option.label}
+            </option>
+          ))}
+        </select>
+      </Field>
+    </div>
+  );
 
-      <div>
-        <Button type="submit" className="w-full" size={compact ? "md" : "lg"}>
-          <Search className="size-4" aria-hidden />
-          Cari Bus
-        </Button>
-      </div>
+  const submitRow = (
+    <div
+      className={cn(
+        "flex flex-col gap-3 sm:flex-row sm:items-center",
+        compact ? "mt-4 justify-end" : "mt-4 justify-between",
+      )}
+    >
+      {!compact ? (
+        <div className="flex flex-wrap items-center gap-2">
+          {QUICK_FILTERS.map((filter) => {
+            const active = capacity === filter.value;
+            return (
+              <button
+                key={filter.label}
+                type="button"
+                onClick={() => setCapacity(filter.value)}
+                aria-pressed={active}
+                className={cn(
+                  "rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors",
+                  active
+                    ? "border-ink-900 bg-white text-ink-900"
+                    : "border-ink-200 bg-white text-ink-500 hover:border-ink-400 hover:text-ink-900",
+                )}
+              >
+                {filter.label}
+              </button>
+            );
+          })}
+        </div>
+      ) : null}
 
-      {error ? <p className="text-sm text-red-600 lg:col-span-5">{error}</p> : null}
+      <Button type="submit" size="lg" className="w-full rounded-xl px-6 sm:w-auto">
+        <Search className="size-4" strokeWidth={1.5} aria-hidden />
+        Cari Armada
+      </Button>
+    </div>
+  );
+
+  const form = (
+    <form onSubmit={submit}>
+      {fields}
+      {error ? <p className="mt-3 text-sm text-red-600">{error}</p> : null}
+      {submitRow}
     </form>
+  );
+
+  if (compact) return form;
+
+  return (
+    <div className="rounded-[20px] border border-ink-100 bg-white p-5 shadow-[0_8px_30px_rgb(0,0,0,0.04)] sm:p-6">
+      <p className="text-sm font-medium tracking-tight text-ink-900">Cari ketersediaan & tarif sewa</p>
+      <div className="mt-4">{form}</div>
+    </div>
   );
 }

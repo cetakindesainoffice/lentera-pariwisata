@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-label="Ilustrasi kokpit kru bus">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#B9795B"/>
+      <stop offset="0.45" stop-color="#E6B48C"/>
+      <stop offset="1" stop-color="#F7DCC0"/>
+    </linearGradient>
+    <linearGradient id="road" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4A3A33"/>
+      <stop offset="1" stop-color="#1C1411"/>
+    </linearGradient>
+    <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7B5140"/>
+      <stop offset="1" stop-color="#4B2F25"/>
+    </linearGradient>
+    <linearGradient id="dash" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#33231D"/>
+      <stop offset="0.4" stop-color="#1E1411"/>
+      <stop offset="1" stop-color="#0D0807"/>
+    </linearGradient>
+    <linearGradient id="wheel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4A352C"/>
+      <stop offset="1" stop-color="#150E0B"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#E9C7A4"/>
+      <stop offset="1" stop-color="#A97B58"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#sky)"/>
+
+  <!-- sun & scenery through windshield -->
+  <circle cx="1090" cy="300" r="78" fill="#FFE7C8" opacity="0.8"/>
+  <circle cx="1090" cy="300" r="140" fill="#FFE7C8" opacity="0.18"/>
+  <path d="M0 420 C160 360 300 398 440 360 C560 328 660 380 780 354 C920 324 1050 372 1200 342 C1360 310 1480 356 1600 330 V430 H0 Z" fill="url(#hill)" opacity="0.85"/>
+  <path d="M0 458 C200 420 360 452 540 426 C720 400 880 446 1080 420 C1260 398 1440 432 1600 412 V500 H0 Z" fill="#3F2820" opacity="0.9"/>
+
+  <!-- road perspective -->
+  <path d="M692 448 H908 L1180 900 H420 Z" fill="url(#road)"/>
+  <path d="M760 470 H840 L900 900 H700 Z" fill="#E8D3BE" opacity="0.18"/>
+  <path d="M790 520 H810 L818 600 H782 Z" fill="#F4E4D3" opacity="0.7"/>
+  <path d="M776 660 H826 L838 760 H764 Z" fill="#F4E4D3" opacity="0.6"/>
+  <path d="M692 448 H908" stroke="#F4E4D3" stroke-opacity="0.3" stroke-width="3"/>
+
+  <!-- A pillars and windshield frame -->
+  <path d="M0 0 H240 L386 560 H0 Z" fill="#1A0E0C"/>
+  <path d="M1600 0 H1360 L1214 560 H1600 Z" fill="#1A0E0C"/>
+  <path d="M0 0 H1600 V76 C1150 36 450 36 0 76 Z" fill="#120A08"/>
+
+  <!-- rearview mirror -->
+  <rect x="700" y="86" width="200" height="58" rx="20" fill="#241713"/>
+  <rect x="716" y="100" width="168" height="30" rx="10" fill="#D4B292" opacity="0.4"/>
+
+  <!-- dashboard -->
+  <path d="M0 560 C260 540 440 520 640 528 C780 534 900 528 1030 516 C1240 496 1420 524 1600 548 V900 H0 Z" fill="url(#dash)"/>
+  <path d="M0 560 C260 540 440 520 640 528 C780 534 900 528 1030 516 C1240 496 1420 524 1600 548" fill="none" stroke="#EAD8C7" stroke-opacity="0.18" stroke-width="4"/>
+
+  <!-- steering wheel -->
+  <g>
+    <circle cx="420" cy="670" r="168" fill="none" stroke="#130C0A" stroke-width="46"/>
+    <circle cx="420" cy="670" r="168" fill="none" stroke="#4B362D" stroke-width="20"/>
+    <circle cx="420" cy="670" r="56" fill="#1A0E0C" stroke="#5A4136" stroke-width="6"/>
+    <rect x="398" y="592" width="44" height="150" rx="20" fill="#2A1C17"/>
+    <rect x="284" y="650" width="220" height="42" rx="20" fill="#2A1C17" transform="rotate(-8 420 670)"/>
+    <circle cx="420" cy="670" r="24" fill="#C59A77" opacity="0.85"/>
+    <text x="420" y="676" text-anchor="middle" fill="#1A0E0C" font-family="'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif" font-size="16" font-weight="600">L</text>
+  </g>
+
+  <!-- instrument cluster -->
+  <g>
+    <rect x="610" y="566" width="240" height="120" rx="26" fill="#120B09" stroke="#8C6A54" stroke-opacity="0.45" stroke-width="4"/>
+    <circle cx="670" cy="626" r="38" fill="none" stroke="#F2C08D" stroke-opacity="0.9" stroke-width="8"/>
+    <circle cx="670" cy="626" r="24" fill="none" stroke="#F2C08D" stroke-opacity="0.35" stroke-width="4"/>
+    <path d="M670 626 L690 606" stroke="#F6D7B3" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="792" cy="626" r="38" fill="none" stroke="#F2C08D" stroke-opacity="0.9" stroke-width="8"/>
+    <circle cx="792" cy="626" r="24" fill="none" stroke="#F2C08D" stroke-opacity="0.35" stroke-width="4"/>
+    <path d="M792 626 L776 604" stroke="#F6D7B3" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="670" cy="626" r="10" fill="#F2C08D" opacity="0.6" filter="url(#glow)"/>
+    <circle cx="792" cy="626" r="10" fill="#F2C08D" opacity="0.6" filter="url(#glow)"/>
+  </g>
+
+  <!-- center console screen -->
+  <g>
+    <rect x="980" y="548" width="300" height="172" rx="28" fill="#110A08" stroke="#8C6A54" stroke-opacity="0.45" stroke-width="4"/>
+    <rect x="1000" y="568" width="260" height="132" rx="18" fill="url(#screen)" opacity="0.88"/>
+    <path d="M1034 650 C1080 606 1130 668 1180 618 C1200 598 1224 604 1236 588" fill="none" stroke="#5A3A28" stroke-width="7" stroke-linecap="round"/>
+    <path d="M1036 674 C1086 642 1128 688 1178 650" fill="none" stroke="#7C5440" stroke-opacity="0.65" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="1230" cy="654" r="12" fill="#1A0E0C" opacity="0.75"/>
+    <rect x="1020" y="580" width="72" height="12" rx="6" fill="#3A241B" opacity="0.5"/>
+  </g>
+
+  <!-- vents and details -->
+  <rect x="900" y="592" width="46" height="96" rx="16" fill="#2B1D18"/>
+  <rect x="908" y="606" width="30" height="10" rx="5" fill="#E8CFB5" opacity="0.35"/>
+  <rect x="908" y="624" width="30" height="10" rx="5" fill="#E8CFB5" opacity="0.25"/>
+  <rect x="908" y="642" width="30" height="10" rx="5" fill="#E8CFB5" opacity="0.2"/>
+
+  <!-- driver seat hint -->
+  <path d="M60 900 C60 760 180 720 300 730 L300 900 Z" fill="#2A1B16"/>
+
+  <!-- gear / handbrake -->
+  <rect x="520" y="770" width="90" height="130" rx="26" fill="#1A0E0C" stroke="#5A4136" stroke-width="4"/>
+  <circle cx="565" cy="792" r="22" fill="#3A2820"/>
+  <circle cx="565" cy="792" r="9" fill="#D6B08C"/>
+
+  <!-- windshield wiper hints -->
+  <path d="M1180 900 L1440 520" stroke="#0F0908" stroke-opacity="0.55" stroke-width="8" stroke-linecap="round"/>
+  <path d="M360 900 L140 560" stroke="#0F0908" stroke-opacity="0.4" stroke-width="7" stroke-linecap="round"/>
+</svg>

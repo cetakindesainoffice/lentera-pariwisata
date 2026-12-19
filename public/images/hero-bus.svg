@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-label="Ilustrasi armada bus pariwisata PO Bus Lentera Pariwisata">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1A0E0C"/>
+      <stop offset="0.55" stop-color="#2A1B17"/>
+      <stop offset="1" stop-color="#3C2A23"/>
+    </linearGradient>
+    <radialGradient id="spot" cx="62%" cy="36%" r="55%">
+      <stop offset="0" stop-color="#C8946F" stop-opacity="0.55"/>
+      <stop offset="0.45" stop-color="#8A5C47" stop-opacity="0.25"/>
+      <stop offset="1" stop-color="#8A5C47" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="road" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#231512"/>
+      <stop offset="1" stop-color="#0E0706"/>
+    </linearGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFDF9"/>
+      <stop offset="0.55" stop-color="#F3ECE4"/>
+      <stop offset="1" stop-color="#DCCFC3"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3B3431"/>
+      <stop offset="0.45" stop-color="#171211"/>
+      <stop offset="1" stop-color="#0B0807"/>
+    </linearGradient>
+    <linearGradient id="skirt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2B1D19"/>
+      <stop offset="1" stop-color="#140C0A"/>
+    </linearGradient>
+    <radialGradient id="headlight" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#FFF4D6"/>
+      <stop offset="0.5" stop-color="#FFD88F" stop-opacity="0.8"/>
+      <stop offset="1" stop-color="#FFD88F" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    <filter id="shadow" x="-20%" y="-40%" width="140%" height="200%">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+    <clipPath id="winClip">
+      <rect x="408" y="306" width="616" height="128" rx="26"/>
+    </clipPath>
+  </defs>
+
+  <rect width="1200" height="900" fill="url(#bg)"/>
+  <ellipse cx="770" cy="320" rx="560" ry="380" fill="url(#spot)"/>
+
+  <!-- distant skyline / horizon -->
+  <path d="M0 640 L120 600 L240 622 L380 574 L520 618 L660 590 L820 630 L980 588 L1120 618 L1200 598 L1200 700 L0 700 Z" fill="#160D0B" opacity="0.55"/>
+  <circle cx="930" cy="170" r="92" fill="#D9A57F" opacity="0.18"/>
+  <circle cx="930" cy="170" r="150" fill="none" stroke="#E4C3A6" stroke-opacity="0.12" stroke-width="2"/>
+
+  <!-- road -->
+  <rect x="0" y="672" width="1200" height="228" fill="url(#road)"/>
+  <path d="M0 672 H1200" stroke="#E7D6C5" stroke-opacity="0.16" stroke-width="2"/>
+  <path d="M40 790 H240 M340 790 H600 M700 790 H980 M1080 790 H1180" stroke="#E7D6C5" stroke-opacity="0.24" stroke-width="7" stroke-linecap="round"/>
+  <path d="M-40 850 H420 M560 850 H920 M1060 850 H1260" stroke="#E7D6C5" stroke-opacity="0.09" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- bus ground shadow -->
+  <ellipse cx="590" cy="676" rx="480" ry="40" fill="#000" opacity="0.6" filter="url(#shadow)"/>
+
+  <!-- roof AC pod -->
+  <rect x="430" y="236" width="330" height="46" rx="23" fill="#E6D9CD"/>
+  <rect x="458" y="250" width="274" height="10" rx="5" fill="#C7B6A8" opacity="0.7"/>
+
+  <!-- mirror -->
+  <path d="M164 320 C136 316 126 326 122 344" fill="none" stroke="#1F1512" stroke-width="7" stroke-linecap="round"/>
+  <rect x="104" y="336" width="24" height="48" rx="10" fill="#231815"/>
+
+  <!-- bus body -->
+  <rect x="132" y="266" width="930" height="328" rx="68" fill="url(#body)"/>
+  <!-- body top highlight -->
+  <path d="M182 292 C300 276 880 276 1016 294" fill="none" stroke="#FFFFFF" stroke-opacity="0.75" stroke-width="7" stroke-linecap="round"/>
+
+  <!-- windshield / front side glass -->
+  <path d="M170 322 C170 306 182 298 198 298 H274 C282 298 286 304 284 314 L262 432 C259 444 250 450 238 450 H196 C180 450 170 438 170 422 Z" fill="url(#glass)"/>
+  <path d="M188 430 L262 322" stroke="#F3E7DB" stroke-opacity="0.14" stroke-width="16"/>
+
+  <!-- passenger door -->
+  <rect x="300" y="300" width="76" height="252" rx="14" fill="url(#glass)"/>
+  <path d="M300 426 H376" stroke="#E9DDD2" stroke-opacity="0.45" stroke-width="4"/>
+  <path d="M316 314 L356 314 L338 420 L316 420 Z" fill="#F3E7DB" opacity="0.12"/>
+  <circle cx="368" cy="450" r="4" fill="#D8C8B8" opacity="0.8"/>
+
+  <!-- passenger windows -->
+  <rect x="408" y="306" width="616" height="128" rx="26" fill="url(#glass)"/>
+  <g clip-path="url(#winClip)">
+    <path d="M450 434 L512 306 H548 L486 434 Z" fill="#F6EDE4" opacity="0.12"/>
+    <path d="M620 434 L682 306 H700 L638 434 Z" fill="#F6EDE4" opacity="0.07"/>
+    <path d="M790 434 L852 306 H888 L826 434 Z" fill="#F6EDE4" opacity="0.1"/>
+  </g>
+  <!-- window pillars -->
+  <g fill="#E9E0D7">
+    <rect x="530" y="300" width="18" height="140" rx="9"/>
+    <rect x="692" y="300" width="18" height="140" rx="9"/>
+    <rect x="854" y="300" width="18" height="140" rx="9"/>
+  </g>
+  <rect x="408" y="306" width="616" height="128" rx="26" fill="none" stroke="#2A1D19" stroke-opacity="0.35" stroke-width="4"/>
+
+  <!-- lower skirt -->
+  <path d="M132 500 H1062 V526 C1062 564 1032 594 994 594 H200 C162 594 132 564 132 526 Z" fill="url(#skirt)"/>
+  <path d="M132 506 H1062" stroke="#E7D8CA" stroke-opacity="0.22" stroke-width="3"/>
+  <!-- seamless belt line -->
+  <path d="M180 470 H1024" stroke="#C7B7A8" stroke-opacity="0.5" stroke-width="2"/>
+  <path d="M470 500 V594 M760 500 V594" stroke="#E7D8CA" stroke-opacity="0.1" stroke-width="3"/>
+
+  <!-- wordmark -->
+  <text x="585" y="557" fill="#EFE3D7" font-family="'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif" font-size="27" font-weight="600" letter-spacing="7">LENTERA</text>
+  <text x="586" y="578" fill="#EFE3D7" opacity="0.5" font-family="'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif" font-size="9" font-weight="500" letter-spacing="4">PO BUS LENTERA PARIWISATA</text>
+
+  <!-- lights -->
+  <path d="M140 462 C132 462 126 470 126 480 C126 492 134 498 146 498 H182 C188 498 190 492 186 484 C180 470 162 462 140 462 Z" fill="#FFE9BC"/>
+  <ellipse cx="118" cy="480" rx="120" ry="62" fill="url(#headlight)" opacity="0.55" filter="url(#soft)"/>
+  <rect x="1036" y="452" width="20" height="44" rx="8" fill="#D8634C"/>
+  <rect x="330" y="276" width="14" height="6" rx="3" fill="#E9C9A0" opacity="0.8"/>
+  <rect x="392" y="274" width="14" height="6" rx="3" fill="#E9C9A0" opacity="0.8"/>
+
+  <!-- wheel arches -->
+  <path d="M236 594 C246 486 420 486 430 594 Z" fill="#120A08"/>
+  <path d="M742 594 C752 486 922 486 932 594 Z" fill="#120A08"/>
+
+  <!-- wheels -->
+  <g>
+    <circle cx="333" cy="592" r="76" fill="#15100E"/>
+    <circle cx="333" cy="592" r="60" fill="#231815"/>
+    <circle cx="333" cy="592" r="38" fill="#B6A494"/>
+    <circle cx="333" cy="592" r="34" fill="#2E211C"/>
+    <circle cx="333" cy="592" r="14" fill="#D8C7B6"/>
+    <g stroke="#8C7A6B" stroke-width="6" stroke-linecap="round">
+      <path d="M333 566 V578"/>
+      <path d="M333 606 V618"/>
+      <path d="M307 592 H319"/>
+      <path d="M347 592 H359"/>
+    </g>
+  </g>
+  <g>
+    <circle cx="837" cy="592" r="76" fill="#15100E"/>
+    <circle cx="837" cy="592" r="60" fill="#231815"/>
+    <circle cx="837" cy="592" r="38" fill="#B6A494"/>
+    <circle cx="837" cy="592" r="34" fill="#2E211C"/>
+    <circle cx="837" cy="592" r="14" fill="#D8C7B6"/>
+    <g stroke="#8C7A6B" stroke-width="6" stroke-linecap="round">
+      <path d="M837 566 V578"/>
+      <path d="M837 606 V618"/>
+      <path d="M811 592 H823"/>
+      <path d="M851 592 H863"/>
+    </g>
+  </g>
+
+  <!-- subtle foreground vignette -->
+  <rect width="1200" height="900" fill="none"/>
+  <rect x="0" y="0" width="1200" height="900" fill="url(#bg)" opacity="0.08"/>
+</svg>

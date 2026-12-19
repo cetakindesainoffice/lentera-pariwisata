@@ -9,21 +9,23 @@ export default async function CheckoutPage() {
   const settings = await getSettings();
 
   return (
-    <div className="container-page py-8">
+    <div className="container-page py-8 sm:py-10">
       <div className="flex flex-wrap items-center gap-2 text-xs text-ink-500">
-        <Link href="/" className="hover:text-brand-700">Beranda</Link>
+        <Link href="/" className="transition-colors hover:text-ink-900">Beranda</Link>
         <span>/</span>
-        <Link href="/cari" className="hover:text-brand-700">Cari Bus</Link>
+        <Link href="/cari" className="transition-colors hover:text-ink-900">Cari Bus</Link>
         <span>/</span>
         <span className="font-medium text-ink-700">Checkout</span>
       </div>
 
-      <h1 className="mt-3 text-2xl font-bold tracking-tight text-ink-900">Selesaikan pesanan</h1>
-      <p className="mt-1 text-sm text-ink-500">
+      <h1 className="mt-4 text-3xl font-medium tracking-tight text-ink-900 md:text-4xl">
+        Selesaikan pesanan
+      </h1>
+      <p className="mt-2 max-w-xl text-sm leading-relaxed text-ink-500 md:text-base">
         Satu checkout menghasilkan satu kode booking untuk seluruh unit yang dipilih.
       </p>
 
-      <div className="mt-6">
+      <div className="mt-7">
         <CheckoutForm
           dpPercentage={settings.dp_percentage}
           dpDueHours={settings.dp_due_hours}

@@ -6,7 +6,7 @@ import type { BookingStatus } from "@/types";
 export function Card({ className, children, ...props }: HTMLAttributes<HTMLDivElement>) {
   return (
     <div
-      className={cn("rounded-xl border border-ink-200 bg-white shadow-sm", className)}
+      className={cn("rounded-2xl border border-ink-200 bg-white", className)}
       {...props}
     >
       {children}
@@ -28,7 +28,7 @@ export function CardHeader({
   return (
     <div className={cn("flex flex-wrap items-start justify-between gap-3 border-b border-ink-200 px-5 py-4", className)}>
       <div>
-        <h2 className="text-base font-semibold text-ink-900">{title}</h2>
+        <h2 className="text-base font-medium tracking-tight text-ink-900">{title}</h2>
         {description ? <p className="mt-0.5 text-sm text-ink-500">{description}</p> : null}
       </div>
       {action}
@@ -83,9 +83,9 @@ export function EmptyState({
   icon?: ReactNode;
 }) {
   return (
-    <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-ink-300 bg-white px-6 py-14 text-center">
+    <div className="flex flex-col items-center justify-center rounded-[24px] border border-dashed border-ink-300 bg-white px-6 py-14 text-center">
       {icon ? <div className="mb-3 text-ink-400">{icon}</div> : null}
-      <h3 className="text-base font-semibold text-ink-900">{title}</h3>
+      <h3 className="text-base font-medium text-ink-900">{title}</h3>
       {description ? <p className="mt-1 max-w-md text-sm text-ink-500">{description}</p> : null}
       {action ? <div className="mt-5">{action}</div> : null}
     </div>

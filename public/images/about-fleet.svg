@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 750" role="img" aria-label="Armada bus PO Bus Lentera Pariwisata">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F7F2EC"/>
+      <stop offset="0.6" stop-color="#EFE5DB"/>
+      <stop offset="1" stop-color="#E4D4C6"/>
+    </linearGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFDF9"/>
+      <stop offset="0.6" stop-color="#F1E8DE"/>
+      <stop offset="1" stop-color="#D9C8B8"/>
+    </linearGradient>
+    <linearGradient id="darkBody" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3D2B25"/>
+      <stop offset="1" stop-color="#1A0E0C"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4A403B"/>
+      <stop offset="0.5" stop-color="#1C1614"/>
+      <stop offset="1" stop-color="#0C0807"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-120%" width="140%" height="340%">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+  </defs>
+
+  <rect width="1000" height="750" fill="url(#bg)"/>
+  <circle cx="780" cy="220" r="190" fill="#E7D6C6" opacity="0.7"/>
+  <circle cx="780" cy="220" r="250" fill="none" stroke="#D6C1AE" stroke-opacity="0.7" stroke-width="2"/>
+  <path d="M0 560 C200 530 360 552 520 528 C680 504 840 536 1000 512 L1000 750 H0 Z" fill="#EADDD1" opacity="0.7"/>
+  <rect x="0" y="614" width="1000" height="136" fill="#DDCBB9"/>
+  <path d="M0 614 H1000" stroke="#C7B19D" stroke-width="2"/>
+  <path d="M50 690 H220 M310 690 H560 M660 690 H860" stroke="#F7EFE7" stroke-opacity="0.75" stroke-width="6" stroke-linecap="round"/>
+
+  <ellipse cx="380" cy="654" rx="300" ry="26" fill="#8A6E5B" opacity="0.35" filter="url(#shadow)"/>
+
+  <!-- rear bus (dark) -->
+  <g opacity="0.96">
+    <rect x="510" y="498" width="380" height="170" rx="38" fill="url(#darkBody)"/>
+    <rect x="540" y="520" width="320" height="62" rx="16" fill="url(#glass)"/>
+    <rect x="632" y="514" width="12" height="74" rx="6" fill="#3D2B25"/>
+    <rect x="742" y="514" width="12" height="74" rx="6" fill="#3D2B25"/>
+    <path d="M520 466 C560 438 840 438 880 466" fill="none" stroke="#2C1E19" stroke-width="10" stroke-linecap="round"/>
+    <path d="M598 640 C604 588 704 588 710 640 Z" fill="#0D0706"/>
+    <circle cx="654" cy="642" r="38" fill="#15100E"/>
+    <circle cx="654" cy="642" r="26" fill="#33241E"/>
+    <circle cx="654" cy="642" r="10" fill="#C9B7A6"/>
+    <path d="M654 654 H800" stroke="#E7D6C5" stroke-opacity="0.4" stroke-width="3"/>
+    <rect x="522" y="606" width="26" height="14" rx="7" fill="#FFE9BC"/>
+  </g>
+
+  <!-- front bus (cream) -->
+  <g>
+    <rect x="382" y="420" width="150" height="28" rx="14" fill="#E5D7C9"/>
+    <path d="M92 470 C72 466 64 476 62 490" fill="none" stroke="#1F1512" stroke-width="5" stroke-linecap="round"/>
+    <rect x="50" y="482" width="17" height="34" rx="8" fill="#231815"/>
+    <rect x="80" y="438" width="580" height="214" rx="44" fill="url(#body)"/>
+    <path d="M116 460 C220 450 520 450 626 460" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+    <path d="M104 478 C104 466 113 460 125 460 H176 C183 460 187 465 185 474 L170 548 C168 557 161 562 152 562 H122 C110 562 104 552 104 540 Z" fill="url(#glass)"/>
+    <rect x="194" y="464" width="50" height="160" rx="10" fill="url(#glass)"/>
+    <rect x="252" y="464" width="384" height="84" rx="18" fill="url(#glass)"/>
+    <g fill="#EFE6DC">
+      <rect x="378" y="458" width="13" height="96" rx="6"/>
+      <rect x="506" y="458" width="13" height="96" rx="6"/>
+    </g>
+    <path d="M282 548 L320 464 H344 L306 548 Z" fill="#F6EDE4" opacity="0.14"/>
+    <path d="M536 548 L574 464 H594 L556 548 Z" fill="#F6EDE4" opacity="0.1"/>
+    <path d="M80 580 H660 V600 C660 624 640 652 614 652 H126 C100 652 80 624 80 600 Z" fill="#2A1B17"/>
+    <path d="M80 586 H660" stroke="#E7D8CA" stroke-opacity="0.25" stroke-width="3"/>
+    <text x="330" y="630" fill="#EFE3D7" font-family="'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif" font-size="20" font-weight="600" letter-spacing="5">LENTERA</text>
+    <rect x="90" y="540" width="24" height="14" rx="7" fill="#FFE9BC"/>
+    <path d="M150 652 C156 600 278 600 284 652 Z" fill="#E2D3C4"/>
+    <path d="M438 652 C444 600 562 600 568 652 Z" fill="#E2D3C4"/>
+    <circle cx="216" cy="650" r="44" fill="#15100E"/>
+    <circle cx="216" cy="650" r="33" fill="#231815"/>
+    <circle cx="216" cy="650" r="20" fill="#B6A494"/>
+    <circle cx="216" cy="650" r="16" fill="#2E211C"/>
+    <circle cx="216" cy="650" r="7" fill="#D8C7B6"/>
+    <circle cx="504" cy="650" r="44" fill="#15100E"/>
+    <circle cx="504" cy="650" r="33" fill="#231815"/>
+    <circle cx="504" cy="650" r="20" fill="#B6A494"/>
+    <circle cx="504" cy="650" r="16" fill="#2E211C"/>
+    <circle cx="504" cy="650" r="7" fill="#D8C7B6"/>
+  </g>
+
+  <!-- subtle measurement lines -->
+  <path d="M60 110 H240" stroke="#CDB9A6" stroke-width="2"/>
+  <path d="M60 126 H150" stroke="#D9C8B8" stroke-width="2"/>
+  <circle cx="860" cy="580" r="10" fill="#1A0E0C" opacity="0.8"/>
+</svg>

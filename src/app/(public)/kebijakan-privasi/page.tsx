@@ -95,8 +95,8 @@ ${contact}
 `;
 
   return (
-    <div className="container-page py-10">
-      <div className="mx-auto max-w-3xl rounded-xl border border-ink-200 bg-white px-6 py-8 sm:px-8">
+    <div className="container-page py-8 sm:py-10">
+      <div className="mx-auto max-w-3xl rounded-[24px] border border-ink-200 bg-white px-6 py-8 sm:px-10 sm:py-10">
         <Markdown content={content} />
       </div>
     </div>

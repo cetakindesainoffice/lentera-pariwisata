@@ -6,18 +6,18 @@ export type ButtonSize = "sm" | "md" | "lg";
 
 const variants: Record<ButtonVariant, string> = {
   primary:
-    "bg-brand-700 text-white shadow-sm hover:bg-brand-800 focus-visible:outline-brand-700 disabled:bg-brand-300",
+    "bg-brand-700 text-white hover:bg-brand-800 focus-visible:outline-brand-700 disabled:bg-brand-300",
   secondary:
-    "bg-ink-900 text-white shadow-sm hover:bg-ink-800 focus-visible:outline-ink-900 disabled:bg-ink-400",
+    "bg-ink-100 text-ink-900 hover:bg-ink-200 focus-visible:outline-ink-900 disabled:bg-ink-200 disabled:text-ink-400",
   outline:
-    "border border-ink-300 bg-white text-ink-700 hover:border-ink-400 hover:bg-ink-50 disabled:text-ink-400",
+    "border border-ink-200 bg-white text-ink-900 hover:border-ink-900 hover:bg-ink-50 disabled:text-ink-400",
   ghost: "text-ink-600 hover:bg-ink-100 hover:text-ink-900 disabled:text-ink-400",
-  danger: "bg-red-600 text-white shadow-sm hover:bg-red-700 disabled:bg-red-300",
-  success: "bg-emerald-600 text-white shadow-sm hover:bg-emerald-700 disabled:bg-emerald-300",
+  danger: "bg-red-600 text-white hover:bg-red-700 disabled:bg-red-300",
+  success: "bg-emerald-600 text-white hover:bg-emerald-700 disabled:bg-emerald-300",
 };
 
 const sizes: Record<ButtonSize, string> = {
-  sm: "h-9 px-3 text-sm",
+  sm: "h-9 px-4 text-sm",
   md: "h-11 px-5 text-sm",
   lg: "h-12 px-6 text-base",
 };
@@ -28,7 +28,7 @@ export function buttonClass(options: {
   className?: string;
 } = {}): string {
   return cn(
-    "inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-colors disabled:cursor-not-allowed",
+    "inline-flex items-center justify-center gap-2 rounded-xl font-medium transition-colors duration-200 disabled:cursor-not-allowed",
     variants[options.variant ?? "primary"],
     sizes[options.size ?? "md"],
     options.className,

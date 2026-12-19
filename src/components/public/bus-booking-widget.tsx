@@ -90,21 +90,23 @@ export function BusBookingWidget({
 
   if (!prices.length) {
     return (
-      <div className="rounded-xl border border-amber-200 bg-amber-50 p-5 text-sm text-amber-900">
+      <div className="rounded-2xl border border-amber-200 bg-amber-50 p-5 text-sm text-amber-900">
         Harga untuk unit ini belum tersedia. Hubungi admin untuk informasi tarif.
       </div>
     );
   }
 
   return (
-    <div className="rounded-xl border border-ink-200 bg-white p-5 shadow-sm">
-      <h2 className="text-base font-semibold text-ink-900">Pesan unit ini</h2>
-      <p className="mt-0.5 text-sm text-ink-500">Pilih tujuan dan tanggal, lalu tambahkan ke pesanan.</p>
+    <div className="rounded-[24px] border border-ink-200 bg-white p-5 shadow-[0_8px_30px_rgb(0,0,0,0.04)] sm:p-6">
+      <h2 className="text-lg font-medium tracking-tight text-ink-900">Pesan unit ini</h2>
+      <p className="mt-1 text-sm leading-relaxed text-ink-500">
+        Pilih tujuan dan tanggal, lalu tambahkan ke pesanan.
+      </p>
 
-      <div className="mt-4 space-y-3">
+      <div className="mt-5 space-y-4">
         <div>
-          <Label htmlFor="bus-destination">
-            <MapPin className="mr-1 inline size-3.5" aria-hidden />
+          <Label htmlFor="bus-destination" className="text-xs text-ink-500">
+            <MapPin className="mr-1 inline size-3.5" strokeWidth={1.5} aria-hidden />
             Tujuan
           </Label>
           <Select
@@ -122,8 +124,8 @@ export function BusBookingWidget({
 
         <div className="grid grid-cols-2 gap-3">
           <div>
-            <Label htmlFor="bus-start">
-              <Calendar className="mr-1 inline size-3.5" aria-hidden />
+            <Label htmlFor="bus-start" className="text-xs text-ink-500">
+              <Calendar className="mr-1 inline size-3.5" strokeWidth={1.5} aria-hidden />
               Mulai
             </Label>
             <Input
@@ -138,7 +140,9 @@ export function BusBookingWidget({
             />
           </div>
           <div>
-            <Label htmlFor="bus-end">Selesai</Label>
+            <Label htmlFor="bus-end" className="text-xs text-ink-500">
+              Selesai
+            </Label>
             <Input
               id="bus-end"
               type="date"
@@ -150,21 +154,23 @@ export function BusBookingWidget({
         </div>
 
         {selected ? (
-          <div className="rounded-lg bg-ink-50 px-4 py-3 text-sm">
+          <div className="rounded-xl bg-ink-100 px-4 py-3 text-sm">
             <div className="flex items-center justify-between">
               <span className="text-ink-500">{days > 0 ? `${days} hari` : "Pilih tanggal"}</span>
-              <span className="font-semibold text-brand-700">
+              <span className="font-semibold tracking-tight text-ink-900">
                 {subtotal > 0 ? `Rp${subtotal.toLocaleString("id-ID")}` : "-"}
               </span>
             </div>
             {days > 0 && days < selected.minDays ? (
-              <p className="mt-1 text-xs text-amber-700">Minimal {selected.minDays} hari untuk tujuan ini.</p>
+              <p className="mt-1 text-xs text-amber-700">
+                Minimal {selected.minDays} hari untuk tujuan ini.
+              </p>
             ) : null}
           </div>
         ) : null}
 
-        <Button className="w-full" onClick={handleAdd} loading={pending} type="button">
-          <Plus className="size-4" aria-hidden />
+        <Button className="w-full" onClick={handleAdd} loading={pending} type="button" size="lg">
+          <Plus className="size-4" strokeWidth={1.5} aria-hidden />
           Tambah ke Pesanan
         </Button>
         {error ? <p className="text-xs text-red-600">{error}</p> : null}
